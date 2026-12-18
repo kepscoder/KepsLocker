@@ -1,0 +1,22 @@
+# .NET / WinUI 3 build & publish outputs
+KepsLocker.WinUI/bin/
+KepsLocker.WinUI/obj/
+bin/
+obj/
+dist_winui/
+*.user
+*.suo
+*.cache
+*.pdb
+*.log
+*.tmp
+
+# Visual Studio & IDE
+.vs/
+.vscode/
+.idea/
+
+# Secrets & OS files
+.env
+Thumbs.db
+Desktop.ini

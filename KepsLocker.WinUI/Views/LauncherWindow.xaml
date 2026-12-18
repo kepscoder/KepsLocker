@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="KepsLocker.WinUI.Views.LauncherWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="KEPSLOCKER // BAŞLATMA MODU">
+
+    <Grid x:Name="RootGrid" Background="#070B12">
+        <Grid.Resources>
+            <Style x:Key="CardButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                <Setter Property="CornerRadius" Value="12" />
+            </Style>
+
+            <Style x:Key="PillButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="#14FFFFFF" />
+                <Setter Property="BorderBrush" Value="#24FFFFFF" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Foreground" Value="#DCE3EC" />
+                <Setter Property="Padding" Value="10,5" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="FontSize" Value="11" />
+                <Setter Property="FontWeight" Value="Bold" />
+            </Style>
+        </Grid.Resources>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="36" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Custom Title Bar -->
+        <Grid x:Name="LauncherTitleBar" Grid.Row="0" Background="#40060A10" Padding="14,0">
+            <StackPanel x:Name="TitleBarBrand" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Image Source="ms-appx:///Assets/app.png" Width="15" Height="15" />
+                <TextBlock Text="KEPSLOCKER" FontSize="11" FontWeight="Bold" CharacterSpacing="120" Foreground="#94A3B8" VerticalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+
+        <!-- ==================== LAUNCH MODE SELECTION ==================== -->
+        <Grid x:Name="ModeSelectionLayer" Grid.Row="1" Visibility="Visible" Padding="28,12,28,24">
+            <Border
+                x:Name="ModeCard"
+                Background="Transparent"
+                BorderThickness="0"
+                Padding="26,18">
+                <StackPanel Spacing="14" VerticalAlignment="Center">
+                    <Grid>
+                        <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+                            <Border CornerRadius="10" BorderBrush="#66FF4655" BorderThickness="1.5" Width="42" Height="42" Background="#0B1119">
+                                <Image Source="ms-appx:///Assets/app.png" Stretch="UniformToFill" />
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock x:Name="ModeDialogTitle" FontSize="20" FontWeight="ExtraBold" Foreground="White" CharacterSpacing="60" />
+                                <TextBlock Text="KEPSLOCKER PRO // WINUI 3 DESKTOP" FontSize="11" FontWeight="Bold" Foreground="#FF4655" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <Button
+                            Style="{StaticResource PillButtonStyle}"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Click="ToggleLanguage_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE774;" FontSize="12" Foreground="#FF4655" />
+                                <TextBlock x:Name="LangToggleText" Text="TR" FontSize="11" FontWeight="Bold" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+
+                    <!-- Mode 1 -->
+                    <Button Style="{StaticResource CardButtonStyle}" Click="SelectNormalMode_Click">
+                        <Border Background="#1800F591" BorderBrush="#4400F591" BorderThickness="1" CornerRadius="12" Padding="16,12">
+                            <StackPanel Spacing="3">
+                                <TextBlock x:Name="Mode1Title" FontSize="15" FontWeight="Bold" Foreground="#00F591" />
+                                <TextBlock x:Name="Mode1Desc" FontSize="12" Foreground="#CBD5E1" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </Button>
+
+                    <!-- Mode 2 -->
+                    <Button Style="{StaticResource CardButtonStyle}" Click="SelectStealthDashMode_Click">
+                        <Border Background="#18FF4655" BorderBrush="#44FF4655" BorderThickness="1" CornerRadius="12" Padding="16,12">
+                            <StackPanel Spacing="3">
+                                <TextBlock x:Name="Mode2Title" FontSize="15" FontWeight="Bold" Foreground="#FF4655" />
+                                <TextBlock x:Name="Mode2Desc" FontSize="12" Foreground="#CBD5E1" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </Button>
+
+                    <!-- Mode 3 -->
+                    <Button Style="{StaticResource CardButtonStyle}" Click="SelectStealthOnlyMode_Click">
+                        <Border Background="#18FFB800" BorderBrush="#44FFB800" BorderThickness="1" CornerRadius="12" Padding="16,12">
+                            <StackPanel Spacing="3">
+                                <TextBlock x:Name="Mode3Title" FontSize="15" FontWeight="Bold" Foreground="#FFB800" />
+                                <TextBlock x:Name="Mode3Desc" FontSize="12" Foreground="#CBD5E1" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </Button>
+
+                    <!-- Stealth Usage Warning -->
+                    <Border Background="#12FFB800" BorderBrush="#33FFB800" BorderThickness="1" CornerRadius="10" Padding="12,9">
+                        <StackPanel Spacing="3">
+                            <TextBlock x:Name="StealthWarningTitle" FontSize="12" FontWeight="Bold" Foreground="#FFB800" />
+                            <TextBlock x:Name="StealthWarningBody" FontSize="11" Foreground="#94A3B8" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock x:Name="StealthStatusNotice" Visibility="Collapsed" FontSize="12" FontWeight="SemiBold" Foreground="#FF4655" HorizontalAlignment="Center" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ==================== STAGE 3 (MODE 3): STEALTH-ONLY COMPACT VIEW ==================== -->
+        <Grid x:Name="StealthOnlyLayer" Grid.Row="1" Visibility="Collapsed" Padding="32">
+            <Border
+                x:Name="StealthOnlyCard"
+                Background="#EE121A26"
+                BorderBrush="#55FFB800"
+                BorderThickness="1.5"
+                CornerRadius="18"
+                Padding="32"
+                VerticalAlignment="Center">
+                <StackPanel Spacing="16" HorizontalAlignment="Center">
+                    <Border CornerRadius="16" BorderBrush="#66FFB800" BorderThickness="1.5" Width="64" Height="64" Background="#0B1119" HorizontalAlignment="Center">
+                        <Image Source="ms-appx:///Assets/app.png" Stretch="UniformToFill" />
+                    </Border>
+                    <TextBlock Text="KEPSLOCK STEALTH MODE" FontSize="24" FontWeight="ExtraBold" Foreground="#FFB800" HorizontalAlignment="Center" CharacterSpacing="80" />
+                    <Border Background="#2200F591" BorderBrush="#5500F591" BorderThickness="1" CornerRadius="20" Padding="14,5" HorizontalAlignment="Center">
+                        <TextBlock x:Name="StealthActiveBadgeText" FontSize="12" FontWeight="Bold" Foreground="#00F591" />
+                    </Border>
+                    <TextBlock
+                        x:Name="StealthOnlyDescText"
+                        TextWrapping="Wrap"
+                        TextAlignment="Center"
+                        Foreground="#CBD5E1"
+                        FontSize="13" />
+                    <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center" Margin="0,6,0,0">
+                        <Button
+                            Style="{StaticResource PillButtonStyle}"
+                            Background="#3300F591"
+                            BorderBrush="#00F591"
+                            Foreground="White"
+                            Padding="16,9"
+                            Click="OpenDashboardFromStealth_Click">
+                            <TextBlock x:Name="OpenPanelBtnText" FontSize="12" FontWeight="Bold" />
+                        </Button>
+                        <Button
+                            Style="{StaticResource PillButtonStyle}"
+                            Background="#33FF4655"
+                            BorderBrush="#FF4655"
+                            Foreground="White"
+                            Padding="16,9"
+                            Click="StopStealthAndReturn_Click">
+                            <TextBlock x:Name="StopStealthBtnText" FontSize="12" FontWeight="Bold" />
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

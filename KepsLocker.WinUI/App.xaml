@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application
+    x:Class="KepsLocker.WinUI.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:helpers="using:KepsLocker.WinUI.Helpers"
+    RequestedTheme="Dark">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <helpers:StringToImageSourceConverter x:Key="UrlToImage" />
+
+            <!-- KepsLocker Tactical Dark Palette -->
+            <Color x:Key="ValoBgColor">#0B1119</Color>
+            <Color x:Key="ValoPanelColor">#B8141D29</Color>
+            <Color x:Key="ValoCardColor">#991E232D</Color>
+            <Color x:Key="ValoAccentColor">#FF4655</Color>
+            <Color x:Key="ValoSuccessColor">#00F591</Color>
+            <Color x:Key="ValoGoldColor">#FFB100</Color>
+
+            <SolidColorBrush x:Key="ValoBgBrush" Color="{StaticResource ValoBgColor}" />
+            <SolidColorBrush x:Key="ValoPanelBrush" Color="{StaticResource ValoPanelColor}" />
+            <SolidColorBrush x:Key="ValoCardBrush" Color="{StaticResource ValoCardColor}" />
+            <SolidColorBrush x:Key="ValoAccentBrush" Color="{StaticResource ValoAccentColor}" />
+            <SolidColorBrush x:Key="ValoSuccessBrush" Color="{StaticResource ValoSuccessColor}" />
+            <SolidColorBrush x:Key="ValoGoldBrush" Color="{StaticResource ValoGoldColor}" />
+            <SolidColorBrush x:Key="GlassBorderBrush" Color="#18FFFFFF" />
+
+            <!-- Override ToggleSwitch Accent -->
+            <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#00F591" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#2BFFAA" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#00C978" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
